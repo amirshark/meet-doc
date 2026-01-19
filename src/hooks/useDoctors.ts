@@ -1,17 +1,14 @@
 import {useEffect} from 'react';
 import {useQuery} from '@tanstack/react-query';
-import {fetcher} from '../api/fetch';
-import API from '../api';
+import {BASE_URL, fetcher} from '../api/apiClient';
 import {useDoctorStore, type Doctor} from '../store/useDoctorStore';
-
-const api = new API();
 
 export function useDoctors() {
   const setDoctors = useDoctorStore(state => state.setDoctors);
 
   const query = useQuery({
     queryKey: ['doctors'],
-    queryFn: () => fetcher(api.baseURL),
+    queryFn: () => fetcher<any>(BASE_URL),
   });
 
   useEffect(() => {

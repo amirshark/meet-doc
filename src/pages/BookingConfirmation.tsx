@@ -6,7 +6,7 @@ import type {RouteProp} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 
 import type {RootStackParamList} from '../components/navigations/RootNavigator';
-import {bookSlot} from '../api';
+import {bookSlot} from '../api/apiClient';
 import {useDoctorStore, type Booking} from '../store/useDoctorStore';
 import styles from '../styles/BookingConfirmationStyles';
 

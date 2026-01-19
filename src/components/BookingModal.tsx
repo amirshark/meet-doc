@@ -1,5 +1,5 @@
 import React from 'react';
-import {Alert, View, StyleSheet, ScrollView} from 'react-native';
+import {Alert, View, ScrollView} from 'react-native';
 import {format} from 'date-fns';
 import {Button, Modal, Portal, Text, Card} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
@@ -94,7 +94,6 @@ function BookingModal({
     if (visible && !selectedDay && availableDays.length > 0) {
       setSelectedDay(availableDays[0]);
     } else if (!visible) {
-      // Reset state when modal is closed
       setSelectedDay(undefined);
       setSelectedSlot(undefined);
     }

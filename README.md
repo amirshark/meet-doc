@@ -126,3 +126,8 @@ If more time were available, the following architectural improvements would be p
 - **Backend Integration**: Connect to a REST API for real-time data persistence.
 - **User Authentication**: Implement secure login/signup flows.
 - **Push Notifications**: Add local or remote notifications to remind users of their appointments.
+
+### AI Enhancements
+
+- **Readme Generation**: Use AI to generate a detailed `README.md` file based on the project structure, tech stack, and setup instructions.
+- **Code organization**: Refactor code to follow best practices, such as separating concerns into different files and folders.

@@ -1,97 +1,128 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MeetDoc
 
-# Getting Started
+MeetDoc is a React Native mobile application designed to streamline doctor appointment bookings. It allows users to browse doctors, view their availability, and book appointments seamlessly.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🛠 Tech Stack
 
-## Step 1: Start Metro
+- **Framework**: [React Native](https://reactnative.dev/) (v0.78.3)
+- **Language**: TypeScript (Logic/Hooks), JavaScript (UI Components)
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand) (v5.0.0)
+- **Navigation**: [React Navigation](https://reactnavigation.org/) (v7)
+- **UI Components**: [React Native Paper](https://callstack.github.io/react-native-paper/) (v5.14.5)
+- **Date Handling**: `date-fns` & `date-fns-tz`
+- **Testing**: Jest
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📂 Project Structure
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```
+src/
+├── api/          # API integration layer (fetch wrappers, query clients)
+├── components/   # Reusable UI components and navigators
+├── data/         # Mock data sources (sample.json)
+├── hooks/        # Custom React hooks (e.g., useDoctors)
+├── pages/        # Application screens (DoctorList, BookingList, etc.)
+├── store/        # Global state management (Zustand stores)
+├── styles/       # Shared external stylesheets
+└── tests/        # Unit and integration tests
 ```
 
-## Step 2: Build and run your app
+## 🚀 Setup & Usage Instructions
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js (>= 18)
+- JDK 17
+- Android Studio / Xcode
+
+### Installation
+
+1. **Clone the repository**:
+
+    ```sh
+    git clone <repository-url>
+    cd MeetDoc
+    ```
+
+2. **Install dependencies**:
+
+    ```sh
+    npm install
+    ```
+
+3. **Install iOS pods** (Mac only):
+
+    ```sh
+    npx pod-install
+    ```
+
+### Running the App
+
+1. **Start Metro Bundler**:
+
+    ```sh
+    npm start
+    ```
+
+2. **Run on Android**:
+
+    ```sh
+    npm run android
+    ```
+
+3. **Run on iOS**:
+
+    ```sh
+    npm run ios
+    ```
+
+### Running Tests
+
+To run the automated test suite:
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+npm test
 ```
 
-### iOS
+## 📐 Assumptions & Design Decisions
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- **State Management**: Zustand was chosen for its simplicity and minimal boilerplate compared to Redux. It manages the global state for doctors and bookings, ensuring data consistency across screens.
+- **Data Fetching Strategy**: **TanStack Query (React Query)** is used for handling server state. It provides out-of-the-box caching, background updates, and loading/error states, which significantly simplifies the data fetching logic compared to traditional `useEffect` + `useState`.
+- **Data Source**: The app currently uses a static `sample.json` file to simulate API responses. This allows for rapid UI development without a live backend.
+- **Booking Logic**:
+  - Appointment slots are generated dynamically based on the doctor's available hours.
+  - Slots are fixed at **30 minutes** duration.
+  - Time conflict validation prevents overlapping bookings.
+- **API Integration**: The app connects to the provided endpoint (`https://raw.githubusercontent.com/suyogshiftcare/jsontest/main/available.json`) to fetch live doctor availability data.
+- **UI/UX**: The interface follows Material Design principles using React Native Paper to ensure a native look and feel on both platforms.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## ✨ Features
 
-```sh
-bundle install
-```
+- **Browse Doctors**: View a list of available doctors with their working days.
+- **View Availability**: See detailed weekly schedules with computed 30-minute slots.
+- **Book Appointments**: Select a slot to book an appointment (with conflict checks).
+- **My Bookings**: View a list of all booked appointments.
+- **Cancel Bookings**: Ability to cancel an existing appointment.
 
-Then, and every time you update your native dependencies, run:
+## ⚠️ Known Limitations & Future Enhancements
 
-```sh
-bundle exec pod install
-```
+### Limitations
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+- **Data Persistence**: Bookings are persisted locally using `AsyncStorage` and Zustand middleware, ensuring data remains available after app restarts.
+- **Authentication**: No user login or profile management is currently implemented.
+- **Notifications**: No reminders or push notifications for upcoming appointments.
 
-```sh
-# Using npm
-npm run ios
+### Considerations & Trade-offs
 
-# OR using Yarn
-yarn ios
-```
+If more time were available, the following architectural improvements would be prioritized:
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+1. **Offline-First Architecture**: Implement a robust offline queue using TanStack Query's `persistQueryClient` to allow booking while offline and syncing when back online.
+2. **Type Safety**: Enhance TypeScript coverage, particularly for the API response parsing and error handling boundaries.
+3. **Testing Strategy**: Expand test coverage beyond unit tests to include:
+    - **Integration Tests**: Testing the flow from `DoctorList` -> `BookingConfirmation`.
+    - **E2E Tests**: Using Detox or Maestro to validate critical user journeys on real devices.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Future Enhancements
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **Backend Integration**: Connect to a REST API for real-time data persistence.
+- **User Authentication**: Implement secure login/signup flows.
+- **Push Notifications**: Add local or remote notifications to remind users of their appointments.

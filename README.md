@@ -131,3 +131,4 @@ If more time were available, the following architectural improvements would be p
 
 - **Readme Generation**: Use AI to generate a detailed `README.md` file based on the project structure, tech stack, and setup instructions.
 - **Code organization**: Refactor code to follow best practices, such as separating concerns into different files and folders.
+- **Code comments**: Add AI comments to explain complex logic or algorithms.

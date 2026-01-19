@@ -11,7 +11,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 describe('useDoctorStore Logic', () => {
   describe('computeDoctorAvailability', () => {
-    const doctorName = 'Dr. Test';
+    const doctorName = 'Dr. Shawn Mendes';
     const availability: Doctor[] = [
       {
         name: doctorName,
@@ -43,7 +43,7 @@ describe('useDoctorStore Logic', () => {
       return `${dateStr} ${timeStr}`;
     };
 
-    it('should mark day as available when no bookings exist', () => {
+    it('should set day as available when no bookings exist', () => {
       const bookedSlotLabels = new Set<string>();
       const result = computeDoctorAvailability(entry, bookedSlotLabels);
 
@@ -59,7 +59,7 @@ describe('useDoctorStore Logic', () => {
       });
     });
 
-    it('should mark day as fully booked when all slots are booked', () => {
+    it('should set day as fully booked when all slots are booked', () => {
       const bookedSlotLabels = new Set<string>();
       bookedSlotLabels.add(getLabel('Monday', '09:00', '09:30'));
       bookedSlotLabels.add(getLabel('Monday', '09:30', '10:00'));
@@ -74,7 +74,7 @@ describe('useDoctorStore Logic', () => {
       });
     });
 
-    it('should update display start/end for partial bookings', () => {
+    it('should update display start/end for if any of the start/end time slots are booked', () => {
       const bookedSlotLabels = new Set<string>();
       bookedSlotLabels.add(getLabel('Monday', '09:00', '09:30'));
 
